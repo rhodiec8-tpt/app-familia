@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central da Família — protótipo visual</title>
+<style>
+  :root{
+    /* Paleta: lilás/roxo aconchegante */
+    --uva: #6B4C9A;        /* roxo principal — títulos, ações */
+    --uva-claro: #9B7EC8;  /* roxo suave — destaques secundários */
+    --lavanda: #EFE9F7;    /* fundo lilás muito claro — cartões */
+    --pessego: #F6C6A8;    /* quente de apoio — aconchego */
+    --pessego-fundo: #FBEDE3;
+    --creme: #FBF8FC;      /* fundo geral, levemente lilás */
+    --carvao: #3A3340;     /* texto principal */
+    --cinza: #8B838F;      /* texto secundário */
+    --alerta: #D6453E;     /* vermelho — só alerta */
+    --ok: #4E9A6B;         /* verde — situação boa */
+    --borda: #E7DEF0;
+    --sombra: 0 4px 16px rgba(107,76,154,.10);
+    --raio: 20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--carvao);
+    display:flex;justify-content:center;
+    min-height:100vh;color:var(--carvao);
+  }
+  /* moldura de celular */
+  .fone{
+    width:100%;max-width:430px;background:var(--creme);
+    min-height:100vh;position:relative;padding-bottom:84px;
+    box-shadow:0 0 40px rgba(0,0,0,.4);overflow:hidden;
+  }
+  /* cabeçalho */
+  header{
+    background:linear-gradient(135deg,var(--uva),var(--uva-claro));
+    color:#fff;padding:22px 22px 26px;border-radius:0 0 28px 28px;
+  }
+  .saud{font-size:14px;opacity:.85;font-weight:400;}
+  .nome-app{font-size:13px;opacity:.7;letter-spacing:.3px;margin-top:2px;}
+  /* conteúdo das telas */
+  .tela{display:none;padding:18px 16px;animation:sobe .25s ease;}
+  .tela.ativa{display:block;}
+  @keyframes sobe{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  h2.titulo{font-size:20px;color:var(--uva);margin-bottom:4px;font-weight:700;}
+  .sub{font-size:13px;color:var(--cinza);margin-bottom:16px;}
+
+  /* PAINEL */
+  .saldo-card{
+    background:#fff;border-radius:var(--raio);padding:22px;
+    box-shadow:var(--sombra);text-align:center;margin-bottom:14px;
+    border:1px solid var(--borda);
+  }
+  .saldo-rotulo{font-size:13px;color:var(--cinza);}
+  .saldo-valor{font-size:40px;font-weight:800;color:var(--uva);margin:4px 0;letter-spacing:-1px;}
+  .situacao{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--pessego-fundo);color:#B26A3C;
+    padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-top:4px;
+  }
+  .reco{font-size:13px;color:var(--cinza);margin-top:12px;line-height:1.4;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+  .mini{
+    background:var(--lavanda);border-radius:16px;padding:14px;
+  }
+  .mini .ic{font-size:22px;}
+  .mini .rot{font-size:12px;color:var(--cinza);margin-top:6px;}
+  .mini .val{font-size:18px;font-weight:700;color:var(--carvao);}
+  .aviso{
+    display:flex;gap:10px;align-items:center;background:#FCEBEA;
+    border:1px solid #F3C9C6;border-radius:16px;padding:13px 15px;font-size:13px;color:var(--alerta);
+  }
+
+  /* MERCADO */
+  .barra-orc{
+    background:#fff;border-radius:var(--raio);padding:16px 18px;margin-bottom:14px;
+    box-shadow:var(--sombra);border:1px solid var(--borda);
+  }
+  .barra-linha{display:flex;justify-content:space-between;font-size:13px;color:var(--cinza);margin-bottom:4px;}
+  .barra-total{font-size:28px;font-weight:800;color:var(--uva);}
+  .barra-bg{height:9px;background:var(--lavanda);border-radius:999px;margin-top:12px;overflow:hidden;}
+  .barra-fill{height:100%;width:57%;background:linear-gradient(90deg,var(--uva-claro),var(--uva));border-radius:999px;}
+  .barra-resto{font-size:13px;color:var(--ok);font-weight:600;margin-top:8px;}
+  .item{
+    display:flex;align-items:center;gap:12px;background:#fff;
+    border:1px solid var(--borda);border-radius:16px;padding:12px 14px;margin-bottom:9px;
+  }
+  .check{
+    width:24px;height:24px;border-radius:8px;border:2px solid var(--uva-claro);
+    flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;
+  }
+  .item.feito .check{background:var(--uva);border-color:var(--uva);}
+  .item.feito .it-nome{text-decoration:line-through;color:var(--cinza);}
+  .it-corpo{flex:1;}
+  .it-nome{font-size:15px;font-weight:600;}
+  .it-det{font-size:12px;color:var(--cinza);}
+  .it-preco{font-size:15px;font-weight:700;color:var(--carvao);}
+  .tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;text-transform:uppercase;letter-spacing:.3px;}
+  .tag.ess{background:var(--pessego-fundo);color:#B26A3C;}
+
+  /* CONTAS */
+  .conta{
+    display:flex;align-items:center;gap:13px;background:#fff;
+    border:1px solid var(--borda);border-radius:16px;padding:14px;margin-bottom:9px;
+  }
+  .conta .ic-circ{
+    width:42px;height:42px;border-radius:13px;background:var(--lavanda);
+    display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
+  }
+  .c-corpo{flex:1;}
+  .c-nome{font-size:15px;font-weight:600;}
+  .c-venc{font-size:12px;color:var(--cinza);}
+  .c-venc.atras{color:var(--alerta);font-weight:600;}
+  .c-dir{text-align:right;}
+  .c-val{font-size:15px;font-weight:700;}
+  .pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-block;margin-top:3px;}
+  .pill.aberta{background:var(--pessego-fundo);color:#B26A3C;}
+  .pill.paga{background:#E4F1E9;color:var(--ok);}
+  .pill.atras{background:#FCEBEA;color:var(--alerta);}
+
+  /* botão flutuante */
+  .fab{
+    position:fixed;bottom:100px;right:calc(50% - 215px + 18px);
+    width:56px;height:56px;border-radius:18px;background:var(--uva);color:#fff;
+    border:none;font-size:28px;box-shadow:0 6px 18px rgba(107,76,154,.4);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  @media(max-width:430px){.fab{right:18px;}}
+
+  /* navegação inferior */
+  nav{
+    position:fixed;bottom:0;width:100%;max-width:430px;background:#fff;
+    border-top:1px solid var(--borda);display:flex;justify-content:space-around;
+    padding:10px 4px 14px;
+  }
+  nav button{
+    background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;
+    font-size:11px;color:var(--cinza);cursor:pointer;flex:1;font-family:inherit;
+  }
+  nav button .nic{font-size:21px;}
+  nav button.on{color:var(--uva);font-weight:700;}
+</style>
+</head>
+<body>
+<div class="fone">
+  <header>
+    <div class="saud">Boa tarde, Rondiele 👋</div>
+    <div id="hdr-sub" class="nome-app">Central da Família · Junho 2026</div>
+  </header>
+
+  <!-- PAINEL -->
+  <section class="tela ativa" id="painel">
+    <div class="saldo-card">
+      <div class="saldo-rotulo">Saldo projetado do mês</div>
+      <div class="saldo-valor">R$ 800</div>
+      <div class="situacao">⚠️ Atenção</div>
+      <div class="reco">Dá pra fechar o mês no azul, mas segura as compras extras por enquanto.</div>
+    </div>
+    <div class="grid2">
+      <div class="mini"><div class="ic">💰</div><div class="rot">Receita</div><div class="val">R$ 4.500</div></div>
+      <div class="mini"><div class="ic">📄</div><div class="rot">Contas abertas</div><div class="val">R$ 1.850</div></div>
+      <div class="mini"><div class="ic">🛒</div><div class="rot">Mercado estimado</div><div class="val">R$ 720</div></div>
+      <div class="mini"><div class="ic">💸</div><div class="rot">Já gasto</div><div class="val">R$ 980</div></div>
+    </div>
+    <div class="aviso">🔔 A conta da escola vence em 2 dias.</div>
+  </section>
+
+  <!-- MERCADO -->
+  <section class="tela" id="mercado">
+    <h2 class="titulo">Compra de hoje</h2>
+    <div class="sub">Vá marcando os itens — a soma atualiza sozinha.</div>
+    <div class="barra-orc">
+      <div class="barra-linha"><span>Total da compra</span><span>Orçamento R$ 500</span></div>
+      <div class="barra-total">R$ 284,70</div>
+      <div class="barra-bg"><div class="barra-fill"></div></div>
+      <div class="barra-resto">✓ Ainda dá pra gastar R$ 215,30</div>
+    </div>
+    <div class="item feito"><div class="check">✓</div>
+      <div class="it-corpo"><div class="it-nome">Leite <span class="tag ess">essencial</span></div><div class="it-det">3 un × R$ 6,50</div></div>
+      <div class="it-preco">R$ 19,50</div></div>
+    <div class="item feito"><div class="check">✓</div>
+      <div class="it-corpo"><div class="it-nome">Arroz 5kg</div><div class="it-det">1 un × R$ 28,90</div></div>
+      <div class="it-preco">R$ 28,90</div></div>
+    <div class="item"><div class="check"></div>
+      <div class="it-corpo"><div class="it-nome">Fralda <span class="tag ess">essencial</span></div><div class="it-det">a pegar</div></div>
+      <div class="it-preco" style="color:var(--cinza)">~R$ 45</div></div>
+    <div class="item"><div class="check"></div>
+      <div class="it-corpo"><div class="it-nome">Refrigerante</div><div class="it-det">pode esperar</div></div>
+      <div class="it-preco" style="color:var(--cinza)">~R$ 9</div></div>
+  </section>
+
+  <!-- CONTAS -->
+  <section class="tela" id="contas">
+    <h2 class="titulo">Contas de junho</h2>
+    <div class="sub">3 abertas · 1 atrasada · 4 pagas</div>
+    <div class="conta"><div class="ic-circ">🏠</div>
+      <div class="c-corpo"><div class="c-nome">Aluguel</div><div class="c-venc">Vence dia 05</div></div>
+      <div class="c-dir"><div class="c-val">R$ 1.200</div><span class="pill atras">atrasada</span></div></div>
+    <div class="conta"><div class="ic-circ">🎓</div>
+      <div class="c-corpo"><div class="c-nome">Escola</div><div class="c-venc atras">Vence em 2 dias</div></div>
+      <div class="c-dir"><div class="c-val">R$ 480</div><span class="pill aberta">aberta</span></div></div>
+    <div class="conta"><div class="ic-circ">🌐</div>
+      <div class="c-corpo"><div class="c-nome">Internet <span class="tag ess">recorrente</span></div><div class="c-venc">Vence dia 10</div></div>
+      <div class="c-dir"><div class="c-val">R$ 120</div><span class="pill paga">paga</span></div></div>
+    <div class="conta"><div class="ic-circ">⚡</div>
+      <div class="c-corpo"><div class="c-nome">Energia</div><div class="c-venc">Vence dia 15</div></div>
+      <div class="c-dir"><div class="c-val">R$ 170</div><span class="pill aberta">aberta</span></div></div>
+  </section>
+
+  <button class="fab">+</button>
+
+  <nav>
+    <button class="on" data-t="painel"><span class="nic">🏡</span>Início</button>
+    <button data-t="mercado"><span class="nic">🛒</span>Mercado</button>
+    <button data-t="contas"><span class="nic">📄</span>Contas</button>
+    <button data-t="gastos"><span class="nic">💸</span>Gastos</button>
+  </nav>
+</div>
+<script>
+  const subs={painel:'Central da Família · Junho 2026',mercado:'Lista de compras',contas:'Contas a pagar',gastos:'Gastos do mês'};
+  document.querySelectorAll('nav button').forEach(b=>{
+    b.onclick=()=>{
+      const t=b.dataset.t;
+      document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      document.querySelectorAll('.tela').forEach(s=>s.classList.remove('ativa'));
+      const tela=document.getElementById(t);
+      if(tela){tela.classList.add('ativa');}
+      else{document.getElementById('painel').classList.add('ativa');}
+      document.getElementById('hdr-sub').textContent=subs[t]||'';
+    };
+  });
+  // marcar item do mercado
+  document.querySelectorAll('#mercado .item').forEach(it=>{
+    it.onclick=()=>it.classList.toggle('feito');
+  });
+</script>
+</body>
+</html>
