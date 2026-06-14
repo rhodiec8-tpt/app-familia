@@ -1,0 +1,154 @@
+:root {
+  --uva: #6B4C9A;
+  --uva-claro: #9B7EC8;
+  --lavanda: #EFE9F7;
+  --pessego: #F6C6A8;
+  --pessego-fundo: #FBEDE3;
+  --creme: #FBF8FC;
+  --carvao: #3A3340;
+  --cinza: #8B838F;
+  --alerta: #D6453E;
+  --ok: #4E9A6B;
+  --borda: #E7DEF0;
+  --sombra: 0 4px 16px rgba(107, 76, 154, 0.10);
+  --raio: 20px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--carvao);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  color: var(--carvao);
+}
+
+/* Moldura de celular — centraliza em telas largas */
+.fone {
+  width: 100%;
+  max-width: 430px;
+  background: var(--creme);
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 84px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+/* Cabeçalho */
+header {
+  background: linear-gradient(135deg, var(--uva), var(--uva-claro));
+  color: #fff;
+  padding: 22px 22px 26px;
+  border-radius: 0 0 28px 28px;
+}
+
+.hdr-saud {
+  font-size: 14px;
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+.hdr-sub {
+  font-size: 13px;
+  opacity: 0.7;
+  letter-spacing: 0.3px;
+  margin-top: 2px;
+}
+
+/* Telas */
+.tela {
+  display: none;
+  padding: 18px 16px;
+  animation: sobe 0.25s ease;
+}
+
+.tela.ativa {
+  display: block;
+}
+
+@keyframes sobe {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Título padrão de tela */
+.titulo {
+  font-size: 20px;
+  color: var(--uva);
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.subtitulo {
+  font-size: 13px;
+  color: var(--cinza);
+  margin-bottom: 16px;
+}
+
+/* Botão flutuante (+) */
+.fab {
+  position: fixed;
+  bottom: 100px;
+  right: calc(50% - 215px + 18px);
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--uva);
+  color: #fff;
+  border: none;
+  font-size: 28px;
+  box-shadow: 0 6px 18px rgba(107, 76, 154, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 430px) {
+  .fab { right: 18px; }
+}
+
+/* Navegação inferior */
+nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 430px;
+  background: #fff;
+  border-top: 1px solid var(--borda);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 4px 14px;
+}
+
+nav button {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--cinza);
+  cursor: pointer;
+  flex: 1;
+  font-family: inherit;
+  transition: color 0.15s;
+}
+
+nav button .nav-ic {
+  font-size: 21px;
+}
+
+nav button.ativa {
+  color: var(--uva);
+  font-weight: 700;
+}

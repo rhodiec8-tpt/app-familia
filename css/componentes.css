@@ -1,0 +1,175 @@
+/* ============================================================
+   Componentes reutilizáveis — crescem conforme os módulos são adicionados
+   ============================================================ */
+
+/* Cards pequenos 2×2 do painel */
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.mini {
+  background: var(--lavanda);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.mini .ic  { font-size: 22px; }
+.mini .rot { font-size: 12px; color: var(--cinza); margin-top: 6px; }
+.mini .val { font-size: 18px; font-weight: 700; color: var(--carvao); }
+
+/* Card de saldo projetado */
+.saldo-card {
+  background: #fff;
+  border-radius: var(--raio);
+  padding: 22px;
+  box-shadow: var(--sombra);
+  text-align: center;
+  margin-bottom: 14px;
+  border: 1px solid var(--borda);
+}
+
+.saldo-rotulo { font-size: 13px; color: var(--cinza); }
+.saldo-valor  { font-size: 40px; font-weight: 800; color: var(--uva); margin: 4px 0; letter-spacing: -1px; }
+
+.situacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--pessego-fundo);
+  color: #B26A3C;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.reco {
+  font-size: 13px;
+  color: var(--cinza);
+  margin-top: 12px;
+  line-height: 1.4;
+}
+
+/* Aviso / alerta suave */
+.aviso {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #FCEBEA;
+  border: 1px solid #F3C9C6;
+  border-radius: 16px;
+  padding: 13px 15px;
+  font-size: 13px;
+  color: var(--alerta);
+}
+
+/* Item de lista (mercado) */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 9px;
+  cursor: pointer;
+}
+
+.check {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 2px solid var(--uva-claro);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #fff;
+}
+
+.item.feito .check    { background: var(--uva); border-color: var(--uva); }
+.item.feito .it-nome  { text-decoration: line-through; color: var(--cinza); }
+
+.it-corpo { flex: 1; }
+.it-nome  { font-size: 15px; font-weight: 600; }
+.it-det   { font-size: 12px; color: var(--cinza); }
+.it-preco { font-size: 15px; font-weight: 700; color: var(--carvao); }
+
+/* Barra de orçamento (mercado) */
+.barra-orc {
+  background: #fff;
+  border-radius: var(--raio);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--sombra);
+  border: 1px solid var(--borda);
+}
+
+.barra-linha  { display: flex; justify-content: space-between; font-size: 13px; color: var(--cinza); margin-bottom: 4px; }
+.barra-total  { font-size: 28px; font-weight: 800; color: var(--uva); }
+.barra-bg     { height: 9px; background: var(--lavanda); border-radius: 999px; margin-top: 12px; overflow: hidden; }
+.barra-fill   { height: 100%; background: linear-gradient(90deg, var(--uva-claro), var(--uva)); border-radius: 999px; }
+.barra-resto  { font-size: 13px; color: var(--ok); font-weight: 600; margin-top: 8px; }
+
+/* Card de conta */
+.conta {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 9px;
+}
+
+.ic-circ {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--lavanda);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.c-corpo { flex: 1; }
+.c-nome  { font-size: 15px; font-weight: 600; }
+.c-venc  { font-size: 12px; color: var(--cinza); }
+.c-venc.atras { color: var(--alerta); font-weight: 600; }
+.c-dir   { text-align: right; }
+.c-val   { font-size: 15px; font-weight: 700; }
+
+/* Pills de status */
+.pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-top: 3px;
+}
+
+.pill.aberta { background: var(--pessego-fundo); color: #B26A3C; }
+.pill.paga   { background: #E4F1E9; color: var(--ok); }
+.pill.atras  { background: #FCEBEA; color: var(--alerta); }
+
+/* Tags inline */
+.tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.tag.ess { background: var(--pessego-fundo); color: #B26A3C; }
