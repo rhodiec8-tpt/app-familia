@@ -2,6 +2,78 @@
    Componentes reutilizáveis — crescem conforme os módulos são adicionados
    ============================================================ */
 
+/* ── Header: linha com ⚙️ ────────────────────────────────────────────── */
+.hdr-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.btn-config {
+  background: rgba(255, 255, 255, 0.18);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 6px 8px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.btn-config:hover { background: rgba(255, 255, 255, 0.32); }
+
+/* ── Modal de configurações ──────────────────────────────────────────── */
+.config-corpo {
+  padding: 18px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.config-sec {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--cinza);
+  margin-bottom: 2px;
+}
+
+.config-desc {
+  font-size: 14px;
+  color: var(--carvao);
+  line-height: 1.5;
+}
+
+.config-sep {
+  height: 1px;
+  background: var(--borda);
+  margin: 4px 0;
+}
+
+.btn-secundario {
+  background: var(--lavanda);
+  color: var(--uva);
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.btn-secundario:hover  { opacity: 0.85; }
+.btn-secundario:active { opacity: 0.7; }
+
+.config-status {
+  font-size: 13px;
+  min-height: 18px;
+  line-height: 1.4;
+}
+.config-ok   { color: var(--ok); }
+.config-erro { color: var(--alerta); }
+
 /* ── Variantes do saldo e da situação ───────────────────────────────── */
 .saldo-valor.negativo { color: var(--alerta); }
 

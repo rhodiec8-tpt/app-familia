@@ -11,8 +11,13 @@
 <div class="fone">
 
   <header>
-    <div class="hdr-saud">Olá, Rondiele 👋</div>
-    <div id="hdr-sub" class="hdr-sub"></div>
+    <div class="hdr-linha">
+      <div>
+        <div class="hdr-saud">Olá, Rondiele 👋</div>
+        <div id="hdr-sub" class="hdr-sub"></div>
+      </div>
+      <button id="btn-config" class="btn-config" title="Configurações">⚙️</button>
+    </div>
   </header>
 
   <!-- INÍCIO / PAINEL -->
@@ -41,6 +46,24 @@
     <div id="eventos-cabecalho"></div>
     <div id="eventos-lista"></div>
   </section>
+
+  <!-- Modal: configurações e backup -->
+  <dialog id="dlg-config">
+    <div class="dlg-cabecalho">
+      <h3 class="dlg-titulo">Configurações</h3>
+      <button type="button" id="btn-fechar-dlg-config" class="btn-icone">✕</button>
+    </div>
+    <div class="config-corpo">
+      <p class="config-sec">Backup e sincronização</p>
+      <p class="config-desc">Exporte seus dados para guardar um backup ou transferir para outro celular via WhatsApp, e-mail etc.</p>
+      <button type="button" id="btn-exportar" class="btn-primario">⬇️ Exportar dados (.json)</button>
+      <div class="config-sep"></div>
+      <p class="config-desc">Para restaurar ou carregar dados de outro celular, selecione o arquivo de backup:</p>
+      <button type="button" id="btn-importar-trigger" class="btn-secundario">⬆️ Importar backup (.json)</button>
+      <input type="file" id="inp-backup" accept=".json" style="display:none">
+      <p id="import-status" class="config-status"></p>
+    </div>
+  </dialog>
 
   <!-- Modal: adicionar / editar evento -->
   <dialog id="dlg-evento">
@@ -315,6 +338,7 @@
 </div>
 <!-- ordem importa: db → módulos → app -->
 <script src="js/db.js"></script>
+<script src="js/backup.js"></script>
 <script src="js/painel.js"></script>
 <script src="js/painel-ui.js"></script>
 <script src="js/mercado.js"></script>

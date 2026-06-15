@@ -58,5 +58,39 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target.matches('input[type="number"]')) e.target.select();
   });
 
+  // ── Configurações / Backup ───────────────────────────────────────────
+  const dlgConfig = document.getElementById('dlg-config');
+
+  document.getElementById('btn-config').addEventListener('click', () => {
+    document.getElementById('import-status').textContent = '';
+    document.getElementById('import-status').className   = 'config-status';
+    dlgConfig.showModal();
+  });
+  document.getElementById('btn-fechar-dlg-config').addEventListener('click', () => dlgConfig.close());
+  dlgConfig.addEventListener('click', e => { if (e.target === dlgConfig) dlgConfig.close(); });
+
+  document.getElementById('btn-exportar').addEventListener('click', () => Backup.exportar());
+
+  document.getElementById('btn-importar-trigger').addEventListener('click', () => {
+    document.getElementById('inp-backup').click();
+  });
+
+  document.getElementById('inp-backup').addEventListener('change', e => {
+    const arquivo = e.target.files[0];
+    if (!arquivo) return;
+    const statusEl = document.getElementById('import-status');
+
+    Backup.importar(arquivo, resultado => {
+      e.target.value = ''; // permite reimportar o mesmo arquivo se necessário
+      if (!resultado.msg) return; // usuário cancelou a confirmação
+      statusEl.textContent = resultado.ok ? ('✅ ' + resultado.msg) : ('❌ ' + resultado.msg);
+      statusEl.className   = 'config-status ' + (resultado.ok ? 'config-ok' : 'config-erro');
+      if (resultado.ok) {
+        // Recarrega o app para refletir os dados importados em todos os módulos
+        setTimeout(() => location.reload(), 1800);
+      }
+    });
+  });
+
   navegarPara('inicio');
 });
