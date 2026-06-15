@@ -23,8 +23,8 @@
 
   <!-- MERCADO -->
   <section class="tela" id="mercado">
-    <h2 class="titulo">Mercado</h2>
-    <p class="subtitulo">Lista de compras e acompanhamento de gasto em tempo real.</p>
+    <div id="mercado-barra"></div>
+    <div id="mercado-lista"></div>
   </section>
 
   <!-- CONTAS -->
@@ -38,6 +38,64 @@
     <h2 class="titulo">Gastos</h2>
     <p class="subtitulo">Registro de gastos já realizados no mês.</p>
   </section>
+
+  <!-- Modal: adicionar item de mercado -->
+  <dialog id="dlg-item">
+    <div class="dlg-cabecalho">
+      <h3 class="dlg-titulo">Novo item</h3>
+      <button type="button" id="btn-fechar-dlg" class="btn-icone">✕</button>
+    </div>
+    <form id="form-item">
+      <div class="campo">
+        <label class="campo-rotulo" for="f-nome">Nome *</label>
+        <input id="f-nome" class="campo-input" name="nome" type="text"
+               placeholder="Ex.: Leite" required autocomplete="off">
+      </div>
+      <div class="campo">
+        <label class="campo-rotulo" for="f-cat">Categoria</label>
+        <select id="f-cat" class="campo-input" name="categoria">
+          <option>Alimentos</option>
+          <option>Carnes</option>
+          <option>Frutas e verduras</option>
+          <option>Padaria</option>
+          <option>Bebidas</option>
+          <option>Higiene</option>
+          <option>Limpeza</option>
+          <option>Bebê/criança</option>
+          <option>Congelados</option>
+          <option>Mercearia</option>
+          <option>Outros</option>
+        </select>
+      </div>
+      <div class="campo-linha">
+        <div class="campo">
+          <label class="campo-rotulo" for="f-qtd">Qtd</label>
+          <input id="f-qtd" class="campo-input" name="quantidade"
+                 type="number" min="0.01" step="0.01" value="1">
+        </div>
+        <div class="campo">
+          <label class="campo-rotulo" for="f-und">Unidade</label>
+          <input id="f-und" class="campo-input" name="unidade"
+                 type="text" value="un" placeholder="un">
+        </div>
+      </div>
+      <div class="campo">
+        <label class="campo-rotulo" for="f-preco">Preço estimado (R$)</label>
+        <input id="f-preco" class="campo-input" name="precoEstimado"
+               type="number" min="0" step="0.01" placeholder="0,00">
+      </div>
+      <div class="campo">
+        <label class="campo-rotulo" for="f-prio">Prioridade</label>
+        <select id="f-prio" class="campo-input" name="prioridade">
+          <option value="essencial">Essencial</option>
+          <option value="importante" selected>Importante</option>
+          <option value="pode esperar">Pode esperar</option>
+          <option value="desejo">Desejo</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primario">Adicionar item</button>
+    </form>
+  </dialog>
 
   <button class="fab" title="Adicionar">+</button>
 
@@ -57,6 +115,10 @@
   </nav>
 
 </div>
-<script type="module" src="js/app.js"></script>
+<!-- ordem importa: db → mercado → mercado-ui → app -->
+<script src="js/db.js"></script>
+<script src="js/mercado.js"></script>
+<script src="js/mercado-ui.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
