@@ -4,6 +4,7 @@ const SUBTITULOS = {
   mercado: 'Lista de compras',
   contas:  'Contas a pagar',
   gastos:  'Gastos do mês',
+  eventos: 'Eventos e compromissos',
 };
 
 // módulos com init lazy: só carrega quando a aba é visitada pela 1ª vez
@@ -11,6 +12,7 @@ const MODULOS = {
   mercado: () => MercadoUI.init(),
   contas:  () => ContasUI.init(),
   gastos:  () => GastosUI.init(),
+  eventos: () => EventosUI.init(),
 };
 const _iniciados = {};
 
@@ -44,6 +46,12 @@ function navegarPara(id) {
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('nav button[data-tela]').forEach(btn => {
     btn.addEventListener('click', () => navegarPara(btn.dataset.tela));
+  });
+
+  // Ao focar qualquer campo numérico, seleciona o conteúdo para que
+  // digitar já substitua o valor anterior sem precisar apagar manualmente
+  document.addEventListener('focusin', e => {
+    if (e.target.matches('input[type="number"]')) e.target.select();
   });
 
   navegarPara('inicio');

@@ -535,6 +535,40 @@ select.campo-input {
   margin-top: 2px;
 }
 
+/* ── Módulo Eventos ──────────────────────────────────────────────────── */
+
+.evento-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 9px;
+}
+
+.evento-cancelado { opacity: 0.45; }
+
+.evento-part {
+  font-size: 11px;
+  color: var(--cinza);
+  margin-top: 3px;
+}
+
+/* Pills de status de evento */
+.pill.ev-plan { background: var(--lavanda);      color: var(--uva); }
+.pill.ev-conf { background: #E4F1E9;             color: var(--ok); }
+.pill.ev-real { background: #EDEAEF;             color: var(--cinza); }
+.pill.ev-canc { background: #EDEAEF;             color: var(--cinza); }
+
+/* Botões de ação no card de evento */
+.btn-editar-evento  { color: var(--uva-claro); }
+.btn-editar-evento:hover  { background: var(--lavanda); color: var(--uva); }
+
+.btn-excluir-evento { color: var(--cinza); }
+.btn-excluir-evento:hover { background: #FCEBEA; color: var(--alerta); }
+
 /* Tags inline */
 .tag {
   font-size: 10px;
