@@ -2,6 +2,41 @@
    Componentes reutilizáveis — crescem conforme os módulos são adicionados
    ============================================================ */
 
+/* ── Variantes do saldo e da situação ───────────────────────────────── */
+.saldo-valor.negativo { color: var(--alerta); }
+
+.situacao.boa     { background: #E4F1E9; color: var(--ok); }
+.situacao.critica { background: #FCEBEA; color: var(--alerta); }
+
+/* Hint "configure a receita" */
+.painel-hint {
+  font-style: italic;
+  color: var(--uva-claro);
+  margin-top: 10px;
+}
+
+/* Mini-card de receita — indica que é clicável */
+.painel-mini-receita {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.painel-mini-receita:hover { background: var(--borda); }
+
+/* Ícone de lápis ao lado do rótulo Receita */
+.painel-edit-ic {
+  font-size: 11px;
+  opacity: 0.5;
+  vertical-align: middle;
+}
+
+/* Aviso de evento próximo (pêssego, não vermelho) */
+.aviso + .aviso        { margin-top: 8px; }
+.aviso-evento {
+  background: var(--pessego-fundo);
+  border-color: var(--pessego);
+  color: #B26A3C;
+}
+
 /* Cards pequenos 2×2 do painel */
 .grid2 {
   display: grid;

@@ -9,6 +9,7 @@ const SUBTITULOS = {
 
 // módulos com init lazy: só carrega quando a aba é visitada pela 1ª vez
 const MODULOS = {
+  inicio:  () => PainelUI.init(),
   mercado: () => MercadoUI.init(),
   contas:  () => ContasUI.init(),
   gastos:  () => GastosUI.init(),
@@ -40,6 +41,9 @@ function navegarPara(id) {
   if (MODULOS[id] && !_iniciados[id]) {
     MODULOS[id]();
     _iniciados[id] = true;
+  } else if (id === 'inicio' && _iniciados['inicio']) {
+    // Painel re-renderiza em toda visita: dados de outras abas podem ter mudado
+    PainelUI.renderizar();
   }
 }
 
