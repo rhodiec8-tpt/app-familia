@@ -266,7 +266,9 @@ dialog::backdrop {
 .btn-icone:hover { background: var(--lavanda); }
 
 /* ── Formulário ──────────────────────────────────────────────────────── */
-#form-item {
+#form-item,
+#form-gasto,
+#form-conta {
   padding: 18px 20px 24px;
   display: flex;
   flex-direction: column;
@@ -465,6 +467,72 @@ select.campo-input {
   accent-color: var(--uva);
   cursor: pointer;
   flex-shrink: 0;
+}
+
+/* ── Módulo Gastos ───────────────────────────────────────────────────── */
+
+/* Card herói com total do mês */
+.gasto-total-card {
+  background: #fff;
+  border-radius: var(--raio);
+  padding: 18px 20px;
+  box-shadow: var(--sombra);
+  border: 1px solid var(--borda);
+  margin-bottom: 10px;
+}
+
+.gasto-total-rot {
+  font-size: 13px;
+  color: var(--cinza);
+  margin-bottom: 4px;
+}
+
+.gasto-total-val {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--uva);
+  letter-spacing: -1px;
+}
+
+/* Card de gasto individual */
+.gasto-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 9px;
+}
+
+/* Botões de ação no card de gasto */
+.btn-editar-gasto { color: var(--uva-claro); }
+.btn-editar-gasto:hover { background: var(--lavanda); color: var(--uva); }
+
+.btn-excluir-gasto { color: var(--cinza); }
+.btn-excluir-gasto:hover { background: #FCEBEA; color: var(--alerta); }
+
+/* Tag de gasto não planejado */
+.tag-nao-plan {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #FCEBEA;
+  color: var(--alerta);
+  margin-left: 5px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Linha "quem pagou" */
+.gasto-quem {
+  font-size: 11px;
+  color: var(--cinza);
+  margin-top: 2px;
 }
 
 /* Tags inline */

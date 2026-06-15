@@ -10,6 +10,7 @@ const SUBTITULOS = {
 const MODULOS = {
   mercado: () => MercadoUI.init(),
   contas:  () => ContasUI.init(),
+  gastos:  () => GastosUI.init(),
 };
 const _iniciados = {};
 
