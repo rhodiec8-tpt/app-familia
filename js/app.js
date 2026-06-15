@@ -9,6 +9,7 @@ const SUBTITULOS = {
 // módulos com init lazy: só carrega quando a aba é visitada pela 1ª vez
 const MODULOS = {
   mercado: () => MercadoUI.init(),
+  contas:  () => ContasUI.init(),
 };
 const _iniciados = {};
 

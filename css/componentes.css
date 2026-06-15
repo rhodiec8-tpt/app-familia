@@ -329,6 +329,144 @@ select.campo-input {
 .btn-primario:hover  { opacity: 0.9; }
 .btn-primario:active { opacity: 0.8; }
 
+/* ── Navegação de mês ────────────────────────────────────────────────── */
+.mes-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.mes-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--uva);
+  text-transform: capitalize;
+}
+
+.btn-mes {
+  background: var(--lavanda);
+  border: none;
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  color: var(--uva);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.btn-mes:hover { background: var(--uva); color: #fff; }
+
+/* ── Resumo de contas ────────────────────────────────────────────────── */
+.contas-resumo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.resumo-item {
+  background: var(--lavanda);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.resumo-item-dir { align-items: flex-end; }
+
+.resumo-rot {
+  font-size: 12px;
+  color: var(--cinza);
+}
+
+.resumo-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--carvao);
+}
+
+.resumo-val-alerta { color: var(--alerta); }
+.resumo-val-ok     { color: var(--ok); }
+.resumo-alerta     { color: var(--alerta); font-weight: 700; }
+
+/* ── Ações no card de conta ──────────────────────────────────────────── */
+.conta-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.btn-acao {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 5px 7px;
+  border-radius: 8px;
+  opacity: 0.5;
+  line-height: 1;
+  font-family: inherit;
+}
+.btn-acao:hover { opacity: 1; }
+
+.btn-pagar   { color: var(--ok); }
+.btn-pagar:hover   { background: #E4F1E9; }
+
+.btn-reabrir { color: var(--cinza); }
+.btn-reabrir:hover { background: var(--lavanda); }
+
+.btn-cancelar { color: var(--cinza); }
+.btn-cancelar:hover { background: #FCEBEA; color: var(--alerta); }
+
+.btn-excluir-conta { color: var(--cinza); }
+.btn-excluir-conta:hover { background: #FCEBEA; color: var(--alerta); }
+
+/* Conta cancelada — destaque reduzido */
+.conta-cancelada { opacity: 0.45; }
+
+/* Pill cancelada */
+.pill.cancelada { background: #EDEAEF; color: var(--cinza); }
+
+/* Tag recorrente no nome da conta */
+.tag-rec {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--lavanda);
+  color: var(--uva-claro);
+  margin-left: 5px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Checkbox de recorrente no formulário */
+.campo-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--carvao);
+  padding: 4px 0;
+}
+.campo-check input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  accent-color: var(--uva);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
 /* Tags inline */
 .tag {
   font-size: 10px;

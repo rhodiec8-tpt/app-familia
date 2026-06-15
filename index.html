@@ -29,8 +29,8 @@
 
   <!-- CONTAS -->
   <section class="tela" id="contas">
-    <h2 class="titulo">Contas</h2>
-    <p class="subtitulo">Contas a pagar do mês, com recorrência.</p>
+    <div id="contas-cabecalho"></div>
+    <div id="contas-lista"></div>
   </section>
 
   <!-- GASTOS -->
@@ -38,6 +38,61 @@
     <h2 class="titulo">Gastos</h2>
     <p class="subtitulo">Registro de gastos já realizados no mês.</p>
   </section>
+
+  <!-- Modal: adicionar conta -->
+  <dialog id="dlg-conta">
+    <div class="dlg-cabecalho">
+      <h3 class="dlg-titulo">Nova conta</h3>
+      <button type="button" id="btn-fechar-dlg-conta" class="btn-icone">✕</button>
+    </div>
+    <form id="form-conta">
+      <div class="campo">
+        <label class="campo-rotulo" for="fc-nome">Nome *</label>
+        <input id="fc-nome" class="campo-input" name="nome" type="text"
+               placeholder="Ex.: Aluguel" required autocomplete="off">
+      </div>
+      <div class="campo">
+        <label class="campo-rotulo" for="fc-cat">Categoria</label>
+        <select id="fc-cat" class="campo-input" name="categoria">
+          <option>Moradia</option>
+          <option>Educação</option>
+          <option>Saúde</option>
+          <option>Transporte</option>
+          <option>Alimentação</option>
+          <option>Serviços</option>
+          <option>Assinaturas</option>
+          <option>Financiamentos</option>
+          <option>Outros</option>
+        </select>
+      </div>
+      <div class="campo-linha">
+        <div class="campo">
+          <label class="campo-rotulo" for="fc-valor">Valor (R$)</label>
+          <input id="fc-valor" class="campo-input" name="valorPrevisto"
+                 type="number" min="0" step="0.01" placeholder="0,00">
+        </div>
+        <div class="campo">
+          <label class="campo-rotulo" for="fc-venc">Vencimento</label>
+          <input id="fc-venc" class="campo-input" name="vencimento" type="date" required>
+        </div>
+      </div>
+      <div class="campo">
+        <label class="campo-rotulo" for="fc-tipo">Tipo</label>
+        <select id="fc-tipo" class="campo-input" name="tipo">
+          <option value="fixa mensal">Fixa mensal</option>
+          <option value="variável mensal">Variável mensal</option>
+          <option value="assinatura">Assinatura</option>
+          <option value="parcela">Parcela</option>
+          <option value="conta única" selected>Conta única</option>
+        </select>
+      </div>
+      <label class="campo-check" for="fc-rec">
+        <input type="checkbox" name="recorrente" id="fc-rec">
+        <span>Repetir todo mês (recorrente)</span>
+      </label>
+      <button type="submit" class="btn-primario">Adicionar conta</button>
+    </form>
+  </dialog>
 
   <!-- Modal: adicionar item de mercado -->
   <dialog id="dlg-item">
@@ -115,10 +170,12 @@
   </nav>
 
 </div>
-<!-- ordem importa: db → mercado → mercado-ui → app -->
+<!-- ordem importa: db → módulos → app -->
 <script src="js/db.js"></script>
 <script src="js/mercado.js"></script>
 <script src="js/mercado-ui.js"></script>
+<script src="js/contas.js"></script>
+<script src="js/contas-ui.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
