@@ -47,6 +47,26 @@ function navegarPara(id) {
   }
 }
 
+// Mensagens de erro de login em tom de casa. Senha errada e e-mail
+// inexistente dão a MESMA mensagem, de propósito — não revela a estranhos
+// quais e-mails existem.
+function mensagemErroLogin(err) {
+  switch (err && err.code) {
+    case 'auth/invalid-email':
+      return 'Esse e-mail não parece certo. Confere se digitou direitinho.';
+    case 'auth/user-not-found':
+    case 'auth/wrong-password':
+    case 'auth/invalid-credential':
+      return 'E-mail ou senha não conferem. Tenta de novo.';
+    case 'auth/too-many-requests':
+      return 'Muitas tentativas seguidas. Espera um pouquinho e tenta de novo.';
+    case 'auth/network-request-failed':
+      return 'Sem internet agora. Verifica a conexão e tenta de novo.';
+    default:
+      return 'Não consegui entrar agora. Tenta de novo daqui a pouco.';
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('nav button[data-tela]').forEach(btn => {
     btn.addEventListener('click', () => navegarPara(btn.dataset.tela));
@@ -92,14 +112,54 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   });
 
-  // Carrega os dados do Firestore para o cache ANTES de montar a 1ª tela.
-  // Se falhar (ex.: sem internet no primeiro acesso), o app ainda abre — só
-  // sem dados — e o erro fica no console.
-  try {
-    await DB.init();
-  } catch (e) {
-    console.error('Não foi possível carregar os dados do Firestore:', e);
-  }
+  // ── Login ─────────────────────────────────────────────────────────────
+  const formLogin = document.getElementById('form-login');
+  const erroLogin = document.getElementById('login-erro');
+  const btnEntrar = document.getElementById('btn-entrar');
 
-  navegarPara('inicio');
+  formLogin.addEventListener('submit', async e => {
+    e.preventDefault();
+    erroLogin.textContent = '';
+    btnEntrar.disabled    = true;
+    btnEntrar.textContent = 'Entrando…';
+    try {
+      await Auth.entrar(
+        document.getElementById('login-email').value.trim(),
+        document.getElementById('login-senha').value
+      );
+      // Sucesso: o onAuthStateChanged (aoEntrar) cuida de montar o app.
+    } catch (err) {
+      erroLogin.textContent = mensagemErroLogin(err);
+      btnEntrar.disabled    = false;
+      btnEntrar.textContent = 'Entrar';
+      document.getElementById('login-senha').value = '';
+    }
+  });
+
+  // Sair: recarrega a página para voltar limpo à tela de login.
+  document.getElementById('btn-sair').addEventListener('click', () => {
+    Auth.sair().then(() => location.reload());
+  });
+
+  // ── Portão de autenticação ────────────────────────────────────────────
+  Auth.init({
+    aoEntrar: async (usuario) => {
+      // Só agora o db.js toca no Firestore.
+      try {
+        await DB.init();
+      } catch (e) {
+        console.error('Não foi possível carregar os dados do Firestore:', e);
+      }
+      const u = document.getElementById('config-usuario');
+      if (u) u.textContent = 'Conectado como ' + (usuario.email || '');
+
+      document.body.classList.remove('auth-deslogado');
+      document.body.classList.add('auth-logado');
+      navegarPara('inicio');
+    },
+    aoSair: () => {
+      document.body.classList.remove('auth-logado');
+      document.body.classList.add('auth-deslogado');
+    },
+  });
 });

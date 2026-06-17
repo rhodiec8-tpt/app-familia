@@ -10,7 +10,9 @@
  *  - salvar/remover atualizam o cache na hora E espelham no Firestore em
  *    segundo plano (sem travar a tela).
  *
- * Login/Auth e sincronização ao vivo (onSnapshot) entram em passos seguintes.
+ * O Firebase (app) é inicializado pelo auth.js. Aqui só usamos o Firestore,
+ * e DB.init() é chamado apenas DEPOIS que o usuário está autenticado.
+ * Sincronização ao vivo (onSnapshot) entra num passo seguinte.
  * Por enquanto, tudo fica sob uma família fixa: familias/almeida_araujo.
  */
 const DB = (() => {
@@ -21,20 +23,12 @@ const DB = (() => {
     'contas', 'gastos', 'mercado_itens', 'mercado_config', 'eventos', 'painel_config',
   ];
 
-  const firebaseConfig = {
-    apiKey:            'AIzaSyBGmGee6-r3VW7fJVObsPqZKi2xgUzeXAg',
-    authDomain:        'app-almeida-araujo.firebaseapp.com',
-    projectId:         'app-almeida-araujo',
-    storageBucket:     'app-almeida-araujo.firebasestorage.app',
-    messagingSenderId: '42872931534',
-    appId:             '1:42872931534:web:55b24094aa1554e54d3c9f',
-  };
-
   // Cache em memória: { colecao: [obj, ...] }
   const _cache = {};
   COLECOES.forEach(c => { _cache[c] = []; });
 
   let _db = null;
+  let _persistenciaTentada = false;
 
   function _colRef(colecao) {
     return _db.collection('familias').doc(FAMILIA).collection(colecao);
@@ -47,21 +41,24 @@ const DB = (() => {
 
   /**
    * Conecta no Firestore e hidrata o cache com tudo que já existe lá.
-   * Deve ser chamado (e aguardado) UMA vez antes do app montar a 1ª tela.
+   * Chamado DEPOIS do login, antes de montar a 1ª tela. (O Firebase já foi
+   * inicializado pelo auth.js.)
    */
   async function init() {
-    firebase.initializeApp(firebaseConfig);
     _db = firebase.firestore();
 
     // Persistência offline: guarda os dados localmente e enfileira gravações
-    // feitas sem internet. Best-effort — pode falhar com várias abas abertas.
-    try {
-      await _db.enablePersistence({ synchronizeTabs: true });
-    } catch (e) {
-      console.warn('Persistência offline do Firestore indisponível:', e.code || e);
+    // feitas sem internet. Só pode ser ativada uma vez. Best-effort.
+    if (!_persistenciaTentada) {
+      _persistenciaTentada = true;
+      try {
+        await _db.enablePersistence({ synchronizeTabs: true });
+      } catch (e) {
+        console.warn('Persistência offline do Firestore indisponível:', e.code || e);
+      }
     }
 
-    // Carrega cada coleção para o cache.
+    // (Re)carrega cada coleção para o cache.
     await Promise.all(COLECOES.map(async colecao => {
       try {
         const snap = await _colRef(colecao).get();

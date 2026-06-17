@@ -20,6 +20,32 @@
 <body>
 <div class="fone">
 
+  <!-- Mostrado enquanto o Firebase verifica se há sessão salva -->
+  <div id="boot-loading">Carregando…</div>
+
+  <!-- Tela de login (sem cadastro — só entrar) -->
+  <section id="tela-login">
+    <div class="login-caixa">
+      <div class="login-marca">🏡</div>
+      <h1 class="login-titulo">Central da Família</h1>
+      <p class="login-sub">Almeida &amp; Araújo</p>
+      <form id="form-login">
+        <div class="campo">
+          <label class="campo-rotulo" for="login-email">E-mail</label>
+          <input id="login-email" class="campo-input" type="email"
+                 autocomplete="username" placeholder="seu@email.com" required>
+        </div>
+        <div class="campo">
+          <label class="campo-rotulo" for="login-senha">Senha</label>
+          <input id="login-senha" class="campo-input" type="password"
+                 autocomplete="current-password" placeholder="••••••••" required>
+        </div>
+        <p id="login-erro" class="login-erro"></p>
+        <button type="submit" class="btn-primario" id="btn-entrar">Entrar</button>
+      </form>
+    </div>
+  </section>
+
   <header>
     <div class="hdr-linha">
       <div>
@@ -72,6 +98,11 @@
       <button type="button" id="btn-importar-trigger" class="btn-secundario">⬆️ Importar backup (.json)</button>
       <input type="file" id="inp-backup" accept=".json" style="display:none">
       <p id="import-status" class="config-status"></p>
+
+      <div class="config-sep"></div>
+      <p class="config-sec">Conta</p>
+      <p class="config-desc" id="config-usuario"></p>
+      <button type="button" id="btn-sair" class="btn-secundario">Sair da conta</button>
     </div>
   </dialog>
 
@@ -346,11 +377,13 @@
   </nav>
 
 </div>
-<!-- Firebase (CDN compat) — precisa vir antes do db.js -->
+<!-- Firebase (CDN compat) — precisa vir antes do auth.js/db.js -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-<!-- ordem importa: db → módulos → app -->
+<!-- ordem importa: auth → db → módulos → app -->
+<script src="js/auth.js"></script>
 <script src="js/db.js"></script>
 <script src="js/backup.js"></script>
 <script src="js/painel.js"></script>

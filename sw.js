@@ -2,13 +2,14 @@
 // Estratégia network-first: com internet, sempre busca a versão mais nova
 // (evita ficar preso em código antigo); sem internet, serve do cache.
 // Ao mudar arquivos do app, suba o número da versão abaixo.
-const VERSAO = 'familia-v2';
+const VERSAO = 'familia-v3';
 
 const ARQUIVOS = [
   './',
   './index.html',
   './css/base.css',
   './css/componentes.css',
+  './js/auth.js',
   './js/db.js',
   './js/backup.js',
   './js/painel.js',
