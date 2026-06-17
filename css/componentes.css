@@ -334,6 +334,7 @@ dialog {
   width: min(94vw, 400px);
   max-height: 90vh;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 0;
   background: var(--creme);
 }
@@ -375,7 +376,8 @@ dialog::backdrop {
 /* ── Formulário ──────────────────────────────────────────────────────── */
 #form-item,
 #form-gasto,
-#form-conta {
+#form-conta,
+#form-evento {
   padding: 18px 20px 24px;
   display: flex;
   flex-direction: column;
@@ -386,6 +388,7 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0; /* permite o campo encolher dentro do grid, sem estourar a largura */
 }
 
 .campo-rotulo {
@@ -395,6 +398,8 @@ dialog::backdrop {
 }
 
 .campo-input {
+  width: 100%;
+  max-width: 100%;
   border: 1.5px solid var(--borda);
   border-radius: 10px;
   padding: 10px 12px;
@@ -419,6 +424,13 @@ select.campo-input {
 .campo-linha {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Linha Qtd + Unidade: unidade estreita (cabe "kg", "un"…) */
+.campo-linha-qtd {
+  display: grid;
+  grid-template-columns: 1fr 88px;
   gap: 12px;
 }
 
