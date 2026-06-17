@@ -1,20 +1,76 @@
 /**
- * Camada de dados — Fase 1: localStorage.
- * O resto do app nunca acessa localStorage diretamente.
- * Para migrar para Firebase (Fase 2), só este arquivo muda.
+ * Camada de dados — Fase 2: Firestore (via CDN compat).
+ *
+ * A interface pública (salvar, listar, obter, remover) continua SÍNCRONA e
+ * idêntica à da Fase 1, então nenhum outro módulo precisa mudar.
+ *
+ * Como concilia o Firestore (assíncrono) com a interface síncrona:
+ *  - No boot, DB.init() lê todo o Firestore UMA vez e enche um cache em memória.
+ *  - listar/obter leem do cache (instantâneo).
+ *  - salvar/remover atualizam o cache na hora E espelham no Firestore em
+ *    segundo plano (sem travar a tela).
+ *
+ * Login/Auth e sincronização ao vivo (onSnapshot) entram em passos seguintes.
+ * Por enquanto, tudo fica sob uma família fixa: familias/almeida_araujo.
  */
 const DB = (() => {
-  const PREFIXO = 'familia_';
+  const FAMILIA = 'almeida_araujo';
 
-  function _chave(colecao) { return PREFIXO + colecao; }
+  // Coleções conhecidas — hidratadas no boot.
+  const COLECOES = [
+    'contas', 'gastos', 'mercado_itens', 'mercado_config', 'eventos', 'painel_config',
+  ];
 
-  function _carregar(colecao) {
-    const raw = localStorage.getItem(_chave(colecao));
-    return raw ? JSON.parse(raw) : [];
+  const firebaseConfig = {
+    apiKey:            'AIzaSyBGmGee6-r3VW7fJVObsPqZKi2xgUzeXAg',
+    authDomain:        'app-almeida-araujo.firebaseapp.com',
+    projectId:         'app-almeida-araujo',
+    storageBucket:     'app-almeida-araujo.firebasestorage.app',
+    messagingSenderId: '42872931534',
+    appId:             '1:42872931534:web:55b24094aa1554e54d3c9f',
+  };
+
+  // Cache em memória: { colecao: [obj, ...] }
+  const _cache = {};
+  COLECOES.forEach(c => { _cache[c] = []; });
+
+  let _db = null;
+
+  function _colRef(colecao) {
+    return _db.collection('familias').doc(FAMILIA).collection(colecao);
   }
 
-  function _persistir(colecao, lista) {
-    localStorage.setItem(_chave(colecao), JSON.stringify(lista));
+  function _lista(colecao) {
+    if (!_cache[colecao]) _cache[colecao] = [];
+    return _cache[colecao];
+  }
+
+  /**
+   * Conecta no Firestore e hidrata o cache com tudo que já existe lá.
+   * Deve ser chamado (e aguardado) UMA vez antes do app montar a 1ª tela.
+   */
+  async function init() {
+    firebase.initializeApp(firebaseConfig);
+    _db = firebase.firestore();
+
+    // Persistência offline: guarda os dados localmente e enfileira gravações
+    // feitas sem internet. Best-effort — pode falhar com várias abas abertas.
+    try {
+      await _db.enablePersistence({ synchronizeTabs: true });
+    } catch (e) {
+      console.warn('Persistência offline do Firestore indisponível:', e.code || e);
+    }
+
+    // Carrega cada coleção para o cache.
+    await Promise.all(COLECOES.map(async colecao => {
+      try {
+        const snap = await _colRef(colecao).get();
+        _cache[colecao] = snap.docs.map(d => d.data());
+      } catch (e) {
+        console.error(`Falha ao carregar "${colecao}" do Firestore:`, e);
+        _cache[colecao] = [];
+      }
+    }));
   }
 
   /**
@@ -22,29 +78,44 @@ const DB = (() => {
    * Se obj não tiver `id`, gera um automaticamente.
    */
   function salvar(colecao, obj) {
-    const lista = _carregar(colecao);
+    const lista = _lista(colecao);
     if (!obj.id) {
       obj.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     }
     const idx = lista.findIndex(i => i.id === obj.id);
     if (idx >= 0) { lista[idx] = obj; } else { lista.push(obj); }
-    _persistir(colecao, lista);
+
+    // Espelha no Firestore sem travar a UI.
+    if (_db) {
+      _colRef(colecao).doc(obj.id).set(obj)
+        .catch(e => console.error(`Erro ao salvar em "${colecao}":`, e));
+    }
     return obj;
   }
 
-  function listar(colecao) { return _carregar(colecao); }
+  // Cópia rasa do array (novo array, mesmos objetos) — preserva a semântica
+  // antiga de "cada listar devolve um array próprio" e evita bugs de mutação
+  // durante iteração (ex.: o import de backup que remove enquanto percorre).
+  function listar(colecao) {
+    return _lista(colecao).slice();
+  }
 
   function obter(colecao, id) {
-    return _carregar(colecao).find(i => i.id === id) ?? null;
+    return _lista(colecao).find(i => i.id === id) ?? null;
   }
 
   function remover(colecao, id) {
-    const lista  = _carregar(colecao);
-    const nova   = lista.filter(i => i.id !== id);
+    const lista = _lista(colecao);
+    const nova  = lista.filter(i => i.id !== id);
     if (nova.length === lista.length) return false;
-    _persistir(colecao, nova);
+    _cache[colecao] = nova;
+
+    if (_db) {
+      _colRef(colecao).doc(id).delete()
+        .catch(e => console.error(`Erro ao remover de "${colecao}":`, e));
+    }
     return true;
   }
 
-  return { salvar, listar, obter, remover };
+  return { init, salvar, listar, obter, remover };
 })();

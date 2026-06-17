@@ -47,7 +47,7 @@ function navegarPara(id) {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('nav button[data-tela]').forEach(btn => {
     btn.addEventListener('click', () => navegarPara(btn.dataset.tela));
   });
@@ -91,6 +91,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Carrega os dados do Firestore para o cache ANTES de montar a 1ª tela.
+  // Se falhar (ex.: sem internet no primeiro acesso), o app ainda abre — só
+  // sem dados — e o erro fica no console.
+  try {
+    await DB.init();
+  } catch (e) {
+    console.error('Não foi possível carregar os dados do Firestore:', e);
+  }
 
   navegarPara('inicio');
 });

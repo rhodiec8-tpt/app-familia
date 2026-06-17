@@ -2,7 +2,7 @@
 // Estratégia network-first: com internet, sempre busca a versão mais nova
 // (evita ficar preso em código antigo); sem internet, serve do cache.
 // Ao mudar arquivos do app, suba o número da versão abaixo.
-const VERSAO = 'familia-v1';
+const VERSAO = 'familia-v2';
 
 const ARQUIVOS = [
   './',
@@ -41,6 +41,9 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // Não interceptar chamadas externas (Firebase SDK, Firestore): o Firestore
+  // cuida do próprio cache/offline. Só tratamos os arquivos do próprio app.
+  if (new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
     fetch(e.request)
       .then(resp => {
