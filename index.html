@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Central da Família Almeida & Araújo</title>
+
+  <!-- PWA: instalável e offline -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#6B4C9A">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Família">
+
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/componentes.css">
 </head>
@@ -350,5 +360,13 @@
 <script src="js/eventos.js"></script>
 <script src="js/eventos-ui.js"></script>
 <script src="js/app.js"></script>
+<script>
+  // Registra o service worker (só funciona via http/https, não em file://)
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => { /* segue sem offline */ });
+    });
+  }
+</script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6B4C9A"/>
+      <stop offset="1" stop-color="#9B7EC8"/>
+    </linearGradient>
+  </defs>
+  <!-- Fundo full-bleed (compatível com ícone "maskable") -->
+  <rect width="512" height="512" fill="url(#g)"/>
+  <!-- Telhado -->
+  <path d="M150 252 L256 150 L362 252 Z" fill="#FBF8FC"/>
+  <!-- Corpo da casa -->
+  <rect x="178" y="244" width="156" height="128" rx="16" fill="#FBF8FC"/>
+  <!-- Coração (aconchego da família) -->
+  <path transform="translate(216 250) scale(3.4)"
+        d="M12 21s-7-4.35-9.5-8.5C0.5 9 2 5.5 5.5 5.5c2 0 3.5 1.5 4.5 3 1-1.5 2.5-3 4.5-3C18 5.5 19.5 9 17.5 12.5 15 16.65 12 21 12 21z"
+        fill="#6B4C9A"/>
+</svg>
